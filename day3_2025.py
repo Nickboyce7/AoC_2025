@@ -1,13 +1,13 @@
 # Day 3
 
-FILE = 'test.txt'
+FILE = 'day3_input.txt'
 
 with open(FILE, 'r') as f:
     warehouse = f.read().splitlines()
 
 size = len(warehouse[0])
 # trying single bank in warehouse
-
+sum = 0
 for n in range(len(warehouse)):
     best_jolt = int(warehouse[n][0] + warehouse[n][1])
 
@@ -21,4 +21,6 @@ for n in range(len(warehouse)):
             if int(warehouse[n][i] + warehouse[n][j+1]) > best_jolt:
                 best_jolt = int(warehouse[n][i] + warehouse[n][j+1])
 
-    print(best_jolt)
+    sum = sum + best_jolt
+
+print(sum)
